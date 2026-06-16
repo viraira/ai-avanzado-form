@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solicitud de Automatización — AI Avanzado</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand: #7C3AED;
+      --brand-light: #A78BFA;
+      --brand-dark: #5B21B6;
+      --accent: #EC4899;
+      --bg: #0F0B1E;
+      --bg-card: #1A1430;
+      --bg-input: #0F0B1E;
+      --border: rgba(124,58,237,0.25);
+      --border-focus: #7C3AED;
+      --text: #F1F0FF;
+      --text-muted: #8B7FC7;
+      --success: #10B981;
+      --error: #EF4444;
+      --radius: 14px;
+      --radius-sm: 8px;
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(124,58,237,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 30% at 80% 80%, rgba(236,72,153,0.08) 0%, transparent 50%);
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 560px;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(124,58,237,0.15);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 5px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brand-light);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .badge::before { content: "✦"; font-size: 10px; }
+    h1 {
+      font-size: clamp(24px, 5vw, 32px);
+      font-weight: 700;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #fff 0%, var(--brand-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: 0 0 0 1px rgba(124,58,237,0.05), 0 24px 48px rgba(0,0,0,0.5);
+    }
+
+    /* Form fields */
+    .field {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+      letter-spacing: 0.02em;
+    }
+    label .req {
+      color: var(--brand-light);
+      margin-left: 2px;
+    }
+    label .optional {
+      font-weight: 400;
+      font-size: 11px;
+      color: #5B5180;
+      margin-left: 4px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea,
+    select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+      padding: 12px 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    input::placeholder, textarea::placeholder {
+      color: #3D3660;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(124,58,237,0.15);
+    }
+    input.error, textarea.error, select.error {
+      border-color: var(--error);
+      box-shadow: 0 0 0 3px rgba(239,68,68,0.12);
+    }
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+      line-height: 1.5;
+    }
+
+    /* Select custom arrow */
+    .select-wrap {
+      position: relative;
+    }
+    .select-wrap::after {
+      content: "";
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0;
+      height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 6px solid var(--text-muted);
+      pointer-events: none;
+    }
+
+    /* Priority pills */
+    .pill-group {
+      display: flex;
+      gap: 10px;
+    }
+    .pill-group input[type="radio"] { display: none; }
+    .pill-group label {
+      flex: 1;
+      margin: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--bg-input);
+      transition: all 0.18s;
+      letter-spacing: 0;
+    }
+    .pill-group label:hover {
+      border-color: var(--brand-light);
+      color: var(--text);
+    }
+    .pill-group input:checked + label {
+      border-color: var(--brand);
+      background: rgba(124,58,237,0.12);
+      color: var(--text);
+      box-shadow: 0 0 0 2px rgba(124,58,237,0.25);
+    }
+    .pill-normal input:checked + label { border-color: var(--brand-light); }
+    .pill-alta input:checked + label { border-color: var(--accent); background: rgba(236,72,153,0.1); box-shadow: 0 0 0 2px rgba(236,72,153,0.2); }
+
+    /* Divider */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 24px 0;
+    }
+
+    /* Submit button */
+    .btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: inherit;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(124,58,237,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn:hover { opacity: 0.92; box-shadow: 0 6px 28px rgba(124,58,237,0.45); }
+    .btn:active { transform: scale(0.99); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn .spinner {
+      width: 18px; height: 18px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Error hint */
+    .hint {
+      font-size: 12px;
+      color: var(--error);
+      margin-top: 5px;
+      display: none;
+    }
+    .hint.visible { display: block; }
+
+    /* Success state */
+    .success-screen {
+      display: none;
+      text-align: center;
+      padding: 20px 0;
+    }
+    .success-screen.visible { display: block; }
+    .success-icon {
+      width: 72px; height: 72px;
+      background: rgba(16,185,129,0.12);
+      border: 2px solid var(--success);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      margin: 0 auto 20px;
+    }
+    .success-screen h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .success-screen p {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 24px 18px; }
+      .pill-group { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <div class="header">
+    <div class="badge">AI Avanzado</div>
+    <h1>Solicitud de Automatización</h1>
+    <p class="subtitle">Completa el formulario y nos ponemos en contacto<br>en menos de 24 horas.</p>
+  </div>
+
+  <div class="card">
+    <form id="solicitudForm" novalidate>
+
+      <!-- Nombre -->
+      <div class="field">
+        <label for="nombre">Nombre completo <span class="req">*</span></label>
+        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre y apellido" required />
+        <div class="hint" id="hint-nombre">Por favor ingresa tu nombre.</div>
+      </div>
+
+      <!-- Email -->
+      <div class="field">
+        <label for="email">Correo electrónico <span class="req">*</span></label>
+        <input type="email" id="email" name="email" placeholder="tu@email.com" required />
+        <div class="hint" id="hint-email">Ingresa un correo válido.</div>
+      </div>
+
+      <!-- Tipo de negocio -->
+      <div class="field">
+        <label for="tipo_negocio">Tipo de negocio <span class="req">*</span></label>
+        <input type="text" id="tipo_negocio" name="tipo_negocio" placeholder="Ej: Clínica estética, e-commerce, agencia..." required />
+        <div class="hint" id="hint-tipo">Por favor describe tu tipo de negocio.</div>
+      </div>
+
+      <!-- Proceso -->
+      <div class="field">
+        <label for="proceso">¿Qué proceso quieres automatizar? <span class="req">*</span></label>
+        <textarea id="proceso" name="proceso" placeholder="Describe el proceso: ¿qué pasos tiene? ¿cuánto tiempo te lleva? ¿qué herramientas usas actualmente?" required></textarea>
+        <div class="hint" id="hint-proceso">Por favor describe el proceso.</div>
+      </div>
+
+      <!-- Herramientas -->
+      <div class="field">
+        <label for="herramientas">Herramientas que usas <span class="optional">(opcional)</span></label>
+        <input type="text" id="herramientas" name="herramientas" placeholder="Ej: Google Sheets, WhatsApp, Notion, Airtable..." />
+      </div>
+
+      <hr class="divider" />
+
+      <!-- Prioridad -->
+      <div class="field">
+        <label>Prioridad <span class="req">*</span></label>
+        <div class="pill-group">
+          <div class="pill-normal">
+            <input type="radio" id="prio-normal" name="prioridad" value="Normal" required />
+            <label for="prio-normal">📋 &nbsp;Normal</label>
+          </div>
+          <div class="pill-alta">
+            <input type="radio" id="prio-alta" name="prioridad" value="Alta" />
+            <label for="prio-alta">🔥 &nbsp;Alta prioridad</label>
+          </div>
+        </div>
+        <div class="hint" id="hint-prioridad">Selecciona la prioridad.</div>
+      </div>
+
+      <button type="submit" class="btn" id="submitBtn">
+        <span id="btnText">Enviar solicitud →</span>
+      </button>
+
+    </form>
+
+    <div class="success-screen" id="successScreen">
+      <div class="success-icon">✓</div>
+      <h2>¡Solicitud enviada!</h2>
+      <p>Recibimos tu solicitud. Te contactaremos<br>en menos de 24 horas con los próximos pasos.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // ⚠️ ЗМІНИТИ ЦЕЙ URL на актуальний webhook з n8n
+  const WEBHOOK_URL = "https://subcruciform-unduly-serita.ngrok-free.app/webhook/solicitudes";
+
+  const form = document.getElementById("solicitudForm");
+  const btn = document.getElementById("submitBtn");
+  const btnText = document.getElementById("btnText");
+  const successScreen = document.getElementById("successScreen");
+
+  function validate() {
+    let ok = true;
+
+    const fields = [
+      { id: "nombre",       hint: "hint-nombre",   check: v => v.trim().length > 1 },
+      { id: "email",        hint: "hint-email",    check: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+      { id: "tipo_negocio", hint: "hint-tipo",     check: v => v.trim().length > 1 },
+      { id: "proceso",      hint: "hint-proceso",  check: v => v.trim().length > 5 },
+    ];
+
+    fields.forEach(({ id, hint, check }) => {
+      const el = document.getElementById(id);
+      const hintEl = document.getElementById(hint);
+      if (!check(el.value)) {
+        el.classList.add("error");
+        hintEl.classList.add("visible");
+        ok = false;
+      } else {
+        el.classList.remove("error");
+        hintEl.classList.remove("visible");
+      }
+    });
+
+    const prio = form.querySelector('input[name="prioridad"]:checked');
+    const prioHint = document.getElementById("hint-prioridad");
+    if (!prio) {
+      prioHint.classList.add("visible");
+      ok = false;
+    } else {
+      prioHint.classList.remove("visible");
+    }
+
+    return ok;
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!validate()) return;
+
+    // Loading state
+    btn.disabled = true;
+    btnText.style.display = "none";
+    btn.innerHTML = '<div class="spinner"></div>';
+
+    const data = {
+      nombre:       document.getElementById("nombre").value.trim(),
+      email:        document.getElementById("email").value.trim(),
+      tipo_negocio: document.getElementById("tipo_negocio").value.trim(),
+      proceso:      document.getElementById("proceso").value.trim(),
+      herramientas: document.getElementById("herramientas").value.trim(),
+      prioridad:    form.querySelector('input[name="prioridad"]:checked').value,
+    };
+
+    try {
+      const res = await fetch(WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      if (!res.ok) throw new Error("HTTP " + res.status);
+
+      form.style.display = "none";
+      successScreen.classList.add("visible");
+    } catch (err) {
+      btn.disabled = false;
+      btn.innerHTML = '<span id="btnText">Enviar solicitud →</span>';
+      alert("Error al enviar. Por favor intenta de nuevo.");
+    }
+  });
+
+  // Remove error on input
+  document.querySelectorAll("input, textarea, select").forEach(el => {
+    el.addEventListener("input", () => {
+      el.classList.remove("error");
+      const hint = document.getElementById("hint-" + el.id);
+      if (hint) hint.classList.remove("visible");
+    });
+  });
+</script>
+</body>
+</html>
